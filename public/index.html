@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#06142f">
+<meta name="color-scheme" content="dark">
 <title>Sundae | Ronald's forgotten dog</title>
 <meta name="description" content="Sundae is Ronald McDonald's dog from 1998. Everyone forgot him. He is back.">
 <meta property="og:title" content="Sundae">
@@ -21,26 +22,32 @@
 <style>
 *{box-sizing:border-box}
 html{font-size:min(calc(100vw / 1199),1.25px);scroll-behavior:smooth}
-body{margin:0;color:#0c0908;background:#fff;font:17rem/1.25 -apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;color:var(--cream);background:var(--bg);font:17rem/1.25 -apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p{margin:0}
 a,button{color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none}
 button{border:0;background:none;cursor:pointer}
-a:focus-visible,button:focus-visible{outline:3px solid #2f6bd6;outline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid #8fb8ff;outline-offset:3px}
 img{display:block}
-:root{--night:#081f4c;--red:#d32424;--yel:#ffc21a;--cream:#fee6c3;--ink:#1a1210;--grey:#6b6460}
+:root{color-scheme:dark;--bg:#06142f;--night:#081f4c;--red:#d32424;--yel:#ffc21a;--cream:#fee6c3;--ink:#1a1210;--grey:#a8b4d3;--line:rgba(254,230,195,.28)}
 .page{padding-bottom:10rem}
 .content-width{max-width:1199rem;margin-inline:auto}
 
 /* top bar */
 .topbar{height:64rem;display:flex;align-items:center;justify-content:space-between;padding:0 53rem 0 56rem;position:relative}
 .brand{display:inline-flex;align-items:center;gap:9rem;font-size:30rem;font-weight:760;letter-spacing:-1.6rem}
-.brand img{width:42rem;height:42rem;border-radius:50%;box-shadow:0 0 0 2rem var(--ink)}
+.brand img{width:42rem;height:42rem;border-radius:50%;box-shadow:0 0 0 2rem var(--cream)}
 nav{display:flex;align-items:center;gap:12rem;position:absolute;left:50%;transform:translateX(-50%);top:16rem;font-size:17.5rem;font-weight:620;letter-spacing:-.65rem}
 nav a{padding:6rem 19rem;border-radius:30rem;line-height:22rem}
-nav a:hover{background:#f6f2ee}
+nav a:hover{background:rgba(254,230,195,.1)}
 .buy,.secondary{display:inline-flex;justify-content:center;align-items:center;border-radius:99rem;white-space:nowrap}
 .buy{background:var(--yel);color:var(--ink);font-weight:620;letter-spacing:-.65rem;gap:6rem}
-.header-buy{min-width:170rem;height:38rem;padding:0 20rem;font-size:15.5rem}
+.header-buy{height:38rem;padding:0 20rem;font-size:15.5rem}
+.top-actions{display:flex;align-items:center;gap:10rem}
+.x-btn{display:inline-flex;align-items:center;justify-content:center;width:38rem;height:38rem;border-radius:50%;border:1.5px solid var(--line);font-size:16rem}
+.x-btn:hover{background:rgba(254,230,195,.1)}
+.ico{width:1em;height:1em;fill:currentColor;flex:none}
+.long{height:.74em;width:auto;fill:currentColor;flex:none}
+.buy,.secondary{gap:.42em}
 a.buy:hover,a.secondary:hover{filter:brightness(.95)}
 .soon{cursor:default}
 
@@ -73,9 +80,10 @@ a.buy:hover,a.secondary:hover{filter:brightness(.95)}
 .feature h2{font-size:6.55cqw;letter-spacing:-.32cqw;font-weight:730;line-height:1.16}
 .feature p{font-size:4.55cqw;line-height:1.23;letter-spacing:-.12cqw;color:var(--grey);margin-top:2cqw}
 .feature img{position:absolute;height:auto}
-.f-idea{background:linear-gradient(120deg,#fff9ef,#fcf1dc)}
-.f-pack{background:linear-gradient(120deg,#fff1ee,#ffe0da)}
-.f-culture{background:linear-gradient(120deg,#eef5ff,#dde9fb)}
+.feature{border:1px solid rgba(254,230,195,.1)}
+.f-idea{background:linear-gradient(120deg,#16295a,#1f2f63)}
+.f-pack{background:linear-gradient(120deg,#2b1a45,#3b1c44)}
+.f-culture{background:linear-gradient(120deg,#0d2c5e,#123a74)}
 .f-idea img{right:3%;bottom:-7%;width:36%}
 .f-pack img{right:-1%;bottom:1%;width:47%}
 .f-culture img{right:1%;bottom:7%;width:45%}
@@ -93,7 +101,7 @@ a.buy:hover,a.secondary:hover{filter:brightness(.95)}
 .p2{--r:0deg;--bg:#ffb81c;width:42%;z-index:1}
 .who h2{font-size:44rem;letter-spacing:-.055em;line-height:1.06;font-weight:730}
 .who p{max-width:35ch;color:var(--grey);font-size:20rem;line-height:1.35;letter-spacing:-.035em;margin-top:16rem}
-.who .secondary{margin-top:24rem;min-height:44px;padding:11rem 23rem;gap:12rem;background:var(--yel);font-weight:620;letter-spacing:-.65rem}
+.who .secondary{margin-top:24rem;min-height:44px;padding:11rem 23rem;gap:10rem;background:var(--yel);color:var(--ink);font-weight:620;letter-spacing:-.65rem}
 
 /* footer */
 footer,.disclaimer{margin:0 14rem 0 15rem}
@@ -106,8 +114,9 @@ footer::before{content:"";position:absolute;left:0;right:0;bottom:0;height:15%;b
 .pk-stand{right:1.5%;bottom:5%;width:12.2%}
 .join{position:absolute;z-index:1;left:6%;top:16%;color:var(--ink)}
 .join h2{font-size:44rem;line-height:.94;letter-spacing:-.05em;font-weight:730}
-.join a{margin-top:20rem;min-height:44px;padding:11rem 24rem;background:var(--cream);border:max(1.5px,2rem) solid var(--ink);font-weight:700;letter-spacing:-.045em;font-size:18rem}
-.disclaimer{padding-block:clamp(24px,3vw,40px);font-size:clamp(13px,1.15vw,15px);line-height:1.55;color:#5b5552}
+.join .row{display:flex;flex-wrap:wrap;gap:10rem;margin-top:20rem}
+.join a{min-height:44px;padding:11rem 24rem;background:var(--cream);border:max(1.5px,2rem) solid var(--ink);font-weight:700;letter-spacing:-.045em;font-size:18rem}
+.disclaimer{padding-block:clamp(24px,3vw,40px);font-size:clamp(13px,1.15vw,15px);line-height:1.55;color:#8592b5}
 .disclaimer p+p{margin-top:1em}
 .hide{display:none!important}
 
@@ -121,7 +130,9 @@ footer::before{content:"";position:absolute;left:0;right:0;bottom:0;height:15%;b
   .brand{font-size:27px;gap:7px}
   .brand img{width:36px;height:36px}
   nav{display:none}
-  .header-buy{min-width:0;padding:0 14px;font-size:14px;height:36px}
+  .header-buy{padding:0 14px;font-size:14px;height:36px}
+  .top-actions{gap:8px}
+  .x-btn{width:36px;height:36px;font-size:15px}
   .hero{display:grid;grid-template-columns:minmax(0,1fr);aspect-ratio:auto;padding-top:clamp(22px,6vw,34px);margin:0 0 22px}
   .wordmark{position:static;width:90%;margin:0 auto}
   .stage img.m{display:block}
@@ -149,17 +160,25 @@ footer::before{content:"";position:absolute;left:0;right:0;bottom:0;height:15%;b
   .pk-stand{right:1%;width:27%}
   .join{left:7%;top:9%}
   .join h2{font-size:32px}
-  .join a{margin-top:14px;font-size:16px;border-width:1.5px}
+  .join .row{gap:8px;margin-top:14px}
+  .join a{font-size:15px;padding:0 16px;border-width:1.5px}
 }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol>
+<symbol id="i-long" viewBox="0 0 686 135"><path d="M0 135V0H26.7038V111.989H123V135H0Z"/><path d="M468.836 135L381.863 18.2822V135H357V0H399.23L482.334 111.783V0H507V135H468.836Z"/><path d="M662.734 135V117.611H662.227C658.586 127.687 644.209 135 628.069 135H598.032C557.933 135 531 107.879 531 67.5068C531 27.1346 558.653 0 599.851 0H626.236C658.205 0 681.387 16.9764 686 43.465H657.882C653.465 30.0626 640.922 22.4197 623.188 22.4197H601.488C574.003 22.4197 556.241 40.111 556.241 67.493C556.241 94.8752 574.328 113.57 602.307 113.57H626.856C648.781 113.57 661.085 99.6451 661.916 85.899L662.057 83.5761H592.134V62.3796H685.746V135H662.734Z"/><path d="M203.987 134.161C183.854 119.218 170.651 94.9536 170.651 67.5137C170.651 40.0737 183.854 15.7958 204 0.852342L203.487 0H168.768C153.94 18.4217 145 41.9297 145 67.4999C145 93.0703 153.926 116.578 168.768 135H203.473L203.987 134.148V134.161Z"/><path d="M269.014 134.161C289.148 119.218 302.351 94.9536 302.351 67.5137C302.351 40.0737 289.148 15.7958 269 0.852342L269.513 0H304.232C319.06 18.4217 328 41.9297 328 67.4999C328 93.084 319.075 116.578 304.232 135H269.527L269.014 134.148V134.161Z"/></symbol>
+</defs></svg>
 <div class="page" id="top">
 
 <header class="topbar content-width">
   <a class="brand" href="#top"><img src="/pfp.webp" alt="" width="42" height="42">Sundae</a>
   <nav aria-label="Main navigation"><a href="#about">about</a><a href="#who">lore</a></nav>
-  <a class="buy header-buy" data-buy>buy $SUNDAE <span aria-hidden="true">&#8599;</span></a>
+  <div class="top-actions">
+    <a class="x-btn" data-x target="_blank" rel="noopener noreferrer" aria-label="Sundae on X"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg></a>
+    <a class="buy header-buy" data-buy>buy on <svg class="long" viewBox="0 0 686 135" role="img" aria-label="Long"><use href="#i-long"/></svg></a>
+  </div>
 </header>
 
 <main>
@@ -169,8 +188,8 @@ footer::before{content:"";position:absolute;left:0;right:0;bottom:0;height:15%;b
       <p>Ronald's forgotten dog</p>
       <div class="hero-controls">
         <div class="actions">
-          <a class="buy" data-buy>Buy $SUNDAE <span aria-hidden="true">&#8599;</span></a>
-          <a class="secondary" data-x target="_blank" rel="noopener noreferrer">Follow on X</a>
+          <a class="buy" data-buy>Buy on <svg class="long" viewBox="0 0 686 135" role="img" aria-label="Long"><use href="#i-long"/></svg></a>
+          <a class="secondary" data-x target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg> Follow</a>
         </div>
         <button class="contract-pill" id="ca" type="button" aria-label="Copy contract address">
           <strong>CA</strong><span class="contract-value" id="ca-text">soon</span>
@@ -212,7 +231,7 @@ footer::before{content:"";position:absolute;left:0;right:0;bottom:0;height:15%;b
       <h2>Who is Sundae?</h2>
       <p>Ronald McDonald's dog. He showed up in 1998 in The Wacky Adventures of Ronald McDonald, said something sarcastic, and was forgotten with the rest of McDonaldland.</p>
       <p>Red hair like his owner. Blue eyes. Zero enthusiasm.</p>
-      <a class="secondary" data-x target="_blank" rel="noopener noreferrer">Follow Sundae <span aria-hidden="true">&rarr;</span></a>
+      <a class="secondary" data-x target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg> Follow Sundae</a>
     </div>
   </section>
 </main>
@@ -226,7 +245,10 @@ footer::before{content:"";position:absolute;left:0;right:0;bottom:0;height:15%;b
   </div>
   <div class="join">
     <h2>Join the<br>Sundae pack</h2>
-    <a class="secondary" data-x target="_blank" rel="noopener noreferrer">Follow on X</a>
+    <div class="row">
+      <a class="secondary" data-x target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg> Follow</a>
+      <a class="secondary" data-buy>Buy on <svg class="long" viewBox="0 0 686 135" role="img" aria-label="Long"><use href="#i-long"/></svg></a>
+    </div>
   </div>
 </footer>
 
@@ -240,8 +262,8 @@ footer::before{content:"";position:absolute;left:0;right:0;bottom:0;height:15%;b
 // Fill these in at launch. Empty values keep things in their "soon" state.
 var CFG = {
   ca: "",      // contract address
-  buy: "",     // link to the buy page
-  x: ""        // X profile link
+  buy: "https://app.long.xyz/",        // launched on Long
+  x: "https://x.com/sundaemcdog"       // X profile
 };
 document.querySelectorAll('[data-buy]').forEach(function (a) {
   if (CFG.buy) { a.href = CFG.buy; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
