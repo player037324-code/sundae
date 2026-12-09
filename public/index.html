@@ -15,7 +15,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" as="image" href="/scene.webp">
+<link rel="preload" as="image" href="/hero.webp" media="(min-width:701px)">
 <style>
 *{box-sizing:border-box}
 html{font-size:min(calc(100vw / 1199),1.25px);scroll-behavior:smooth}
@@ -25,7 +25,7 @@ a,button{color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none}
 button{border:0;background:none;cursor:pointer}
 a:focus-visible,button:focus-visible{outline:3px solid #2f6bd6;outline-offset:3px}
 img{display:block}
-:root{--red:#d32424;--yel:#ffc21a;--cream:#fee6c3;--ink:#1a1210;--grey:#6b6460}
+:root{--night:#081f4c;--red:#d32424;--yel:#ffc21a;--cream:#fee6c3;--ink:#1a1210;--grey:#6b6460}
 .page{padding-bottom:10rem}
 .content-width{max-width:1199rem;margin-inline:auto}
 
@@ -43,16 +43,16 @@ a.buy:hover,a.secondary:hover{filter:brightness(.95)}
 .soon{cursor:default}
 
 /* hero */
-.hero{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:2;margin-bottom:28rem;background:var(--red);container-type:inline-size}
-.wordmark{position:absolute;top:8.5%;left:3.4%;width:77.5%;line-height:0}
+.hero{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:2;margin-bottom:28rem;background:var(--night);container-type:inline-size}
+.hero-bg{z-index:-2;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right bottom}
+.wordmark{position:absolute;top:6%;left:3.4%;width:76%;line-height:0}
 .wordmark img{width:100%;height:auto}
-.cloud{position:absolute;left:100%;height:auto;animation:drift var(--t) linear var(--d) infinite;will-change:transform}
+.cloud{z-index:-1;position:absolute;left:100%;height:auto;animation:drift var(--t) linear var(--d) infinite;will-change:transform}
 @keyframes drift{to{transform:translateX(calc(-100cqw - 100%))}}
-.c1{width:30cqw;top:60.5%;--t:150s;--d:-139s}
-.c2{width:12.5cqw;top:63%;--t:110s;--d:-62s}
-.c3{width:17cqw;top:52%;--t:190s;--d:-20s}
-.scene{position:absolute;right:0;bottom:0;width:92.8%;height:auto}
-.intro{position:absolute;top:44.5%;left:4.6%}
+.c1{width:15cqw;top:11%;--t:170s;--d:-45s}
+.c2{width:9cqw;top:39%;--t:120s;--d:-88s;opacity:.9}
+.c3{width:11cqw;top:25%;--t:210s;--d:-160s;opacity:.85}
+.intro{position:absolute;top:45.5%;left:4.6%}
 .intro p{color:var(--cream);font-size:3.18cqw;line-height:1.08;font-weight:740;letter-spacing:-.055em;margin-bottom:1.4cqw}
 .hero-controls{display:grid;width:max-content;gap:clamp(6px,.7cqw,11px)}
 .actions{display:flex;gap:1cqw}
@@ -73,10 +73,9 @@ a.buy:hover,a.secondary:hover{filter:brightness(.95)}
 .f-idea{background:linear-gradient(120deg,#fff9ef,#fcf1dc)}
 .f-pack{background:linear-gradient(120deg,#fff1ee,#ffe0da)}
 .f-culture{background:linear-gradient(120deg,#eef5ff,#dde9fb)}
-.f-idea img{right:1%;bottom:-3%;width:43%}
-.f-pack .a{right:1%;bottom:-36%;width:33%}
-.f-pack .b{right:27%;bottom:-27%;width:25%;transform:scaleX(-1)}
-.f-culture img{right:-9%;bottom:-88%;width:58%}
+.f-idea img{right:3%;bottom:-7%;width:36%}
+.f-pack img{right:-1%;bottom:1%;width:47%}
+.f-culture img{right:1%;bottom:7%;width:45%}
 
 /* who */
 .who{margin:55rem 28rem 45rem;display:grid;grid-template-columns:1.08fr 1fr;gap:45rem;align-items:center;scroll-margin-top:24px}
@@ -84,6 +83,8 @@ a.buy:hover,a.secondary:hover{filter:brightness(.95)}
 .pcard{position:absolute;top:50%;left:50%;width:38%;aspect-ratio:.8;border:.55cqw solid var(--ink);border-radius:4.4cqw;background:var(--cream);padding:1.5cqw;transform:translate(-50%,-50%) rotate(var(--r)) ;transform-origin:50% 120%}
 .pcard i{display:block;height:100%;border-radius:2.9cqw;border:.45cqw solid var(--ink);overflow:hidden;position:relative;background:var(--bg)}
 .pcard img{position:absolute;left:50%;top:6%;width:104%;height:auto;transform:translateX(-52%)}
+.p1 img{top:9%;width:92%;transform:translateX(-50%)}
+.p3 img{top:7%;width:96%;transform:translateX(-50%)}
 .p1{--r:-17deg;--bg:#9cc3f5;margin-left:-19%}
 .p3{--r:17deg;--bg:#ff9d8f;margin-left:19%}
 .p2{--r:0deg;--bg:#ffb81c;width:42%;z-index:1}
@@ -94,10 +95,12 @@ a.buy:hover,a.secondary:hover{filter:brightness(.95)}
 /* footer */
 footer,.disclaimer{margin:0 14rem 0 15rem}
 footer{position:relative;isolation:isolate;container-type:inline-size;overflow:hidden;aspect-ratio:4.94;border-radius:32rem;background:linear-gradient(180deg,#ffb310,#ffc93f)}
-footer .cloud{filter:brightness(1.04)}
-footer .c1{width:20cqw;top:44%;--t:120s;--d:-95s}
-footer .c2{width:9cqw;top:18%;--t:95s;--d:-40s}
-footer .scene{width:51.3%}
+footer::before{content:"";position:absolute;left:0;right:0;bottom:0;height:15%;background:#f39c00}
+.pack img{position:absolute;height:auto}
+.pk-leap{right:44%;bottom:30%;width:15%}
+.pk-lie{right:27.5%;bottom:5%;width:16.5%}
+.pk-wave{right:14%;bottom:5%;width:12.8%}
+.pk-stand{right:1.5%;bottom:5%;width:12.2%}
 .join{position:absolute;z-index:1;left:6%;top:16%;color:var(--ink)}
 .join h2{font-size:44rem;line-height:.94;letter-spacing:-.05em;font-weight:730}
 .join a{margin-top:20rem;min-height:44px;padding:11rem 24rem;background:var(--cream);border:max(1.5px,2rem) solid var(--ink);font-weight:700;letter-spacing:-.045em;font-size:18rem}
@@ -105,6 +108,7 @@ footer .scene{width:51.3%}
 .disclaimer p+p{margin-top:1em}
 .hide{display:none!important}
 
+.stage img.m{display:none}
 @media (prefers-reduced-motion:reduce){.cloud{animation-play-state:paused}html{scroll-behavior:auto}}
 
 @media (max-width:700px){
@@ -117,17 +121,17 @@ footer .scene{width:51.3%}
   .header-buy{min-width:0;padding:0 14px;font-size:14px;height:36px}
   .hero{display:grid;grid-template-columns:minmax(0,1fr);aspect-ratio:auto;padding-top:clamp(22px,6vw,34px);margin:0 0 22px}
   .wordmark{position:static;width:90%;margin:0 auto}
+  .stage img.m{display:block}
   .intro{position:static;padding:18px 5% 0;display:grid;justify-items:start;z-index:1}
   .intro p{font-size:25px;margin-bottom:14px}
   .hero-controls{gap:9px}
   .actions{gap:8px}
   .actions a{min-height:44px;padding:0 20px;font-size:16px;border-width:1.5px}
   .contract-pill{font-size:13px;min-height:32px}
-  .stage{position:relative;height:82vw;margin-top:-4vw}
-  .scene{width:196%}
-  .c1{width:64cqw;top:auto;bottom:30%}
-  .c2{width:28cqw;top:auto;bottom:62%}
-  .c3{display:none}
+  .hero-bg{display:none}
+  .stage{position:relative;margin-top:10px;line-height:0}
+  .stage img.m{width:100%;height:auto}
+  .cloud{display:none}
   .features{grid-template-columns:1fr;margin:0 16px;gap:12px}
   .feature{border-radius:19px}
   .who{grid-template-columns:1fr;margin:34px 18px 34px;gap:14px}
@@ -136,9 +140,10 @@ footer .scene{width:51.3%}
   .who p{font-size:17px;margin-top:12px}
   footer,.disclaimer{margin:0 12px}
   footer{aspect-ratio:1.5;border-radius:24px}
-  footer .scene{width:118%}
-  footer .c1{width:44cqw;top:30%}
-  footer .c2{display:none}
+  .pk-leap{display:none}
+  .pk-lie{right:50%;width:46%}
+  .pk-wave{right:25%;width:29%}
+  .pk-stand{right:1%;width:27%}
   .join{left:7%;top:9%}
   .join h2{font-size:32px}
   .join a{margin-top:14px;font-size:16px;border-width:1.5px}
@@ -156,7 +161,7 @@ footer .scene{width:51.3%}
 
 <main>
   <section class="hero" aria-labelledby="title">
-    <h1 class="wordmark" id="title"><img src="/wordmark.webp" width="1139" height="210" alt="SUNDAE"></h1>
+    <h1 class="wordmark" id="title"><img src="/wordmark.webp" width="1810" height="378" alt="SUNDAE"></h1>
     <div class="intro">
       <p>Ronald's forgotten dog</p>
       <div class="hero-controls">
@@ -171,33 +176,33 @@ footer .scene{width:51.3%}
       </div>
     </div>
     <div class="stage" aria-hidden="true">
-      <img class="cloud c3" src="/cloud-b.webp" width="231" height="51" alt="">
-      <img class="cloud c1" src="/cloud-a.webp" width="529" height="185" alt="">
-      <img class="cloud c2" src="/cloud-b.webp" width="231" height="51" alt="">
-      <img class="scene" src="/scene.webp" width="1687" height="667" alt="">
+      <picture><source media="(max-width:700px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img class="hero-bg" src="/hero.webp" width="3600" height="1800" alt=""></picture>
+      <img class="cloud c1" src="/cloud.webp" width="496" height="142" alt="">
+      <img class="cloud c3" src="/cloud.webp" width="496" height="142" alt="">
+      <img class="cloud c2" src="/cloud.webp" width="496" height="142" alt="">
+      <img class="m" src="/hero-mobile.webp" width="1605" height="1275" alt="" loading="lazy">
     </div>
   </section>
 
   <section class="features content-width" id="about">
     <article class="feature f-idea">
       <div><h2>A simple idea</h2><p>Ronald had a dog. Nobody remembers him. Now he has a coin.</p></div>
-      <img src="/dog.webp" width="532" height="535" alt="" loading="lazy">
+      <img src="/wave.webp" width="1003" height="1200" alt="" loading="lazy">
     </article>
     <article class="feature f-pack">
       <div><h2>A real pack</h2><p>Good dogs from every corner of the internet, on one wall.</p></div>
-      <img class="b" src="/bust.webp" width="926" height="1221" alt="" loading="lazy">
-      <img class="a" src="/bust.webp" width="926" height="1221" alt="" loading="lazy">
+      <img src="/lie.webp" width="1163" height="854" alt="" loading="lazy">
     </article>
     <article class="feature f-culture">
       <div><h2>For the culture</h2><p>Memes, art, videos and one unimpressed dog.</p></div>
-      <img src="/bust.webp" width="926" height="1221" alt="" loading="lazy">
+      <img src="/leap.webp" width="1172" height="969" alt="" loading="lazy">
     </article>
   </section>
 
   <section class="who content-width" id="who">
     <div class="fan" aria-hidden="true">
-      <div class="pcard p1"><i><img src="/bust.webp" width="926" height="1221" alt="" loading="lazy"></i></div>
-      <div class="pcard p3"><i><img src="/bust.webp" width="926" height="1221" alt="" loading="lazy"></i></div>
+      <div class="pcard p1"><i><img src="/stand.webp" width="1016" height="1194" alt="" loading="lazy"></i></div>
+      <div class="pcard p3"><i><img src="/wave.webp" width="1003" height="1200" alt="" loading="lazy"></i></div>
       <div class="pcard p2"><i><img src="/bust.webp" width="926" height="1221" alt="" loading="lazy"></i></div>
     </div>
     <div>
@@ -210,9 +215,12 @@ footer .scene{width:51.3%}
 </main>
 
 <footer class="content-width">
-  <img class="cloud c1" src="/cloud-a.webp" width="529" height="185" alt="" loading="lazy">
-  <img class="cloud c2" src="/cloud-b.webp" width="231" height="51" alt="" loading="lazy">
-  <img class="scene" src="/scene.webp" width="1687" height="667" alt="" loading="lazy">
+  <div class="pack" aria-hidden="true">
+    <img class="pk-leap" src="/leap.webp" width="1172" height="969" alt="" loading="lazy">
+    <img class="pk-lie" src="/lie.webp" width="1163" height="854" alt="" loading="lazy">
+    <img class="pk-wave" src="/wave.webp" width="1003" height="1200" alt="" loading="lazy">
+    <img class="pk-stand" src="/stand.webp" width="1016" height="1194" alt="" loading="lazy">
+  </div>
   <div class="join">
     <h2>Join the<br>Sundae pack</h2>
     <a class="secondary" data-x target="_blank" rel="noopener noreferrer">Follow on X</a>
